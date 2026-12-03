@@ -1,0 +1,87 @@
+{% extends "base.jinja2" %}
+
+{% block title %}Add Recipe{% endblock %}
+
+{% block content %}
+
+
+<h1 class="display-4">Add a Recipe</h1>
+<p class="lead">Add your favorite recipes to <em>Make This Now!</em></p>
+
+{% if recipe %}
+
+{% set validated = True %}
+
+{% set name = recipe['name'] %}
+{% set description = recipe['description'] %}
+{% set url = recipe['url'] %}
+
+{% endif %}
+
+
+<form action="{{ url_for('handle_new_recipe') }}" method="post" enctype="multipart/form-data">
+   <div class="mb-3">
+    <label for="recipe-name" class="form-label">Recipe Name:</label>
+    <input type="text" class="form-control {{ 'is-invalid' if validated and not name }}" name="name" id="recipe-name" placeholder="Name of Recipe" value="{{name}}">
+    <div class="invalid-feedback">
+        The recipe name should be between 1-50 characters
+    </div>
+</div>
+<div class="mb-3">
+    <label for="description" class="form-label">Brief Description:</label>
+    <textarea class="form-control {{ 'is-invalid' if validated and not description }}" id="description" name="description" rows="3">{{description}}</textarea>
+</div>
+<fieldset class="row mb-3">
+    <legend class="col-form-label col-sm-2 pt-0">Recipe's Rating:</legend>
+    <div class="col-sm-10">
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="rating" id="rating-1" value="1">
+            <label class="form-check-label" for="rating-1">
+                1
+            </label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="rating" id="rating-2" value="2">
+            <label class="form-check-label" for="rating-2">
+                2
+            </label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="rating" id="rating-3" value="3">
+            <label class="form-check-label" for="rating-3">
+                3
+            </label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="rating" id="rating-4" value="4" checked>
+            <label class="form-check-label" for="rating-4">
+                4
+            </label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="rating" id="rating-5" value="5">
+            <label class="form-check-label" for="rating-5">
+                5
+            </label>
+        </div>
+    </div>
+    </fieldset>
+    <div class="mb-3">
+        <label for="url" class="form-label">Full Recipe URL:</label>
+        <input required type="url" class="form-control {{ 'is-invalid' if validated and not url }}" name="url" id="url" value="{{ url }}" placeholder="https://www.recipe.com" value="{{url}}">
+    </div>
+
+    <div class="invalid-feedback">
+        URLs cannot have more than 255 characters
+    </div>
+
+
+    <div class="mt-4">
+        <button class="btn btn-primary" type="Add Recipe">Submit</button>
+        <button class="btn btn-secondary" type="reset">Clear</button>
+    </div>
+</form>
+
+
+
+{% endblock %}

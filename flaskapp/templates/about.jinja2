@@ -1,0 +1,41 @@
+{% extends "base.jinja2" %}
+
+{% block title %}...{% endblock %}
+
+{% block content %}
+
+<h1 class="display-4">About '<em>Make This Now!</em>'</h1>
+
+<nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{url_for('display_index')}}">Home</a></li>
+    <li class="breadcrumb-item active" aria-current="page">About</li>
+  </ol>
+</nav>
+
+<p class="lead">Tired of feeling like an overwhelmed chef in
+  your own kitchen?</p>
+
+<figure>
+  <img src="{{ url_for('static', filename='images/mise-en-place-unsplash.jpg')}}" class="img-fluid"
+    alt="mise en place with diced meat and vegetables in bowls">
+  <figcaption>Photo by <a href="https://unsplash.com/@rudy_issa">Rudy Issa</a> on <a
+    href="https://unsplash.com/photos/sliced-meat-on-white-ceramic-plate-KVacTm0QeEA">Unsplash</a>
+  </figcaption>
+</figure>
+
+<h2 class="display-6">Try <em>mise en place</em></h2>
+
+<p><em>Make This Now</em> lists simple ingredients and simple directions
+  for meals that take 20 minutes or fewer. Whether you're programming
+  or cooking, it helps to have everything gathered in its place before
+  you begin. When you're working on a meal or a program:</p>
+
+<ul>
+  <li>Set a goal</li>
+  <li>Gather your ingredients</li>
+  <li>Execute</li>
+  <li>Decide at the end what could have been done better</li>
+</ul>
+
+{% endblock %}

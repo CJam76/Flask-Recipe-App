@@ -1,0 +1,31 @@
+{% extends "base.jinja2" %}
+
+{% block title %}Make This Now{% endblock %}
+
+{% block content %}
+<h1 class="display-4">&#127859; Make This Now!</h1>
+
+<p class="lead">Simple, delicious recipes to keep you happy
+    and your belly full.</p>
+
+<div class="row pt-4">
+    {% for recipe in all_recipes %}
+    <div class="col-12 col-md-5 col-xl-4 col-xxl-3 mb-5">
+
+        <a href="{{url_for('display_recipe', recipe_id=recipe['id'])}}" class="text-decoration-none">
+        <div class="card h-100 hvr-grow" style="width: 18rem;">
+            <img class="card-img-top" src="{{ url_for('static', filename=recipe['image']) }}"
+                    alt="{{ recipe['name'] }}">
+        <div class="card-body">
+            <h2 class="card-title">{{ recipe['name'] }}</h2>
+            <p>{{ recipe['rating'] }} ⭐</p>
+        </div>
+        </a>
+    </div>
+
+    </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}
